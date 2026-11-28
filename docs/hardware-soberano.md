@@ -101,3 +101,27 @@ Documento de referência para aquisição e montagem da infraestrutura de hardwa
 ### 9. Proteção Elétrica & Infraestrutura de Rede
 * **Cabo de Rede:** Cabo Ethernet Cat6 (1 Gbps) conectado diretamente ao roteador principal.
 * **Proteção Elétrica:** Filtro de linha com DPS de qualidade (ex: **Clamper Energia 5** ou **Energia 8**) ou Mini Nobreak DC 12V/5V (Intelbras) para evitar desligamentos abruptos em oscilações de energia.
+
+
+
+### 2.5 Otimizações Essenciais de Performance (Pi 5 + NVMe)
+
+Após o primeiro boot, aplique estes dois ajustes comprovados para extrair o máximo do hardware:
+
+#### 1. Ativar PCIe Gen 3.0 no NVMe (Dobrar taxa de transferência)
+O Pi 5 vem por padrão em PCIe Gen 2.0 (~450 MB/s). Gabinetes de alta integridade como o **Argon NEO 5 M.2 NVMe** operam com sinal impecável em **PCIe Gen 3.0** (~850 a 900 MB/s).
+Para ativar, edite `/boot/firmware/config.txt` e adicione sob a seção `[pi5]`:
+```ini
+[pi5]
+dtparam=pciex1_gen=3
+```
+
+#### 2. Ajustar `vm.swappiness = 20` (Priorizar RAM física)
+Em placas com 4 GB ou 8 GB de RAM, o valor padrão (`60`) faz o Linux descarregar processos para o swap cedo demais. Reduza para `20` para manter tudo na memória física e no zram ultrarrápido:
+```bash
+echo "vm.swappiness=20" | sudo tee /etc/sysctl.d/99-swappiness.conf
+sudo sysctl -p /etc/sysctl.d/99-swappiness.conf
+```
+
+#### 3. Como o ZRAM opera no Raspberry Pi OS
+O utilitário nativo (`rpi-swap`) aloca automaticamente até **2 GB** de swap comprimido com algoritmo `zstd` na própria RAM física (comprimindo dados a ~3.5x). Isso faz os 4 GB físicos renderem como se fossem 5 a 6 GB, sem tocar no SSD.
