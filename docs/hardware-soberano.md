@@ -6,6 +6,11 @@ Documento de referência para aquisição e montagem da infraestrutura de hardwa
 
 ## 📋 Lista de Materiais (Bill of Materials - BOM)
 
+> ⚠️ **ATENÇÃO AO ESCOLHER O GABINETE (Argon NEO 5 M.2 NVMe):**  
+> Se você adquirir o gabinete **Argon NEO 5 M.2 NVMe**, você **NÃO DEVE** comprar o *Active Cooler Oficial* nem o *Adaptador PCIe Geekworm/Pimoroni*.  
+> O Argon NEO 5 é uma solução **All-in-One**: o próprio corpo em alumínio com ventoinha PWM interna substitui o Active Cooler (o cooler oficial nem sequer cabe dentro do Argon), e a base inferior do case já é a controladora M.2 NVMe conectada via flat PCIe.
+
+
 ### 1. Placa-Mãe & Processamento
 * **Componente:** **Raspberry Pi 5 Model B (4GB ou 8GB)**
 * **Por que:** Desempenho 2-3x superior ao Pi 4, PCIe 2.0/3.0 nativo para NVMe de altíssima velocidade, 4x Cortex-A76 @ 2.4GHz com suporte a virtualização Docker e compilação ágil.
