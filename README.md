@@ -91,15 +91,18 @@ O assistente precisa de uma chave de API para processar áudios, textos e ferram
 
 Para montar um servidor silencioso, de baixíssimo consumo elétrico (~5W a 12W) e com durabilidade de anos, **evite cartões microSD para o sistema operacional**. O uso de SSD NVMe é o segredo da estabilidade:
 
+> 💡 **Dica de Ouro da Montagem (All-in-One vs. Modular):**  
+> Se você optar pelo gabinete **Argon NEO 5 M.2 NVMe** (ou Argon ONE V3), você **NÃO precisa comprar o Cooler nem o Adaptador PCIe**! O próprio case da Argon já é um bloco de alumínio com dissipação passiva, ventoinha PWM embutida e placa controladora NVMe PCIe integrada na base. Isso elimina dois itens avulsos e deixa a montagem blindada.
+
 | Componente | Especificação Recomendada | Por que é importante? |
 |---|---|---|
 | **Placa-Mãe** | **Raspberry Pi 5 (4GB ou 8GB)** | Desempenho 3x superior ao Pi 4 e barramento PCIe nativo para NVMe. |
 | **Alimentação** | **Fonte Oficial Raspberry Pi 27W USB-C PD** | **Crítica:** o Pi 5 precisa de 5A para alimentar as portas USB e o NVMe sem sofrer *undervoltage*. |
-| **Cooler** | **Active Cooler Oficial Raspberry Pi** | Dissipador de alumínio com ventoinha PWM inteligente (silencioso e mantém em ~50°C). |
+| **Gabinete & Refrigeração**<br>*(Opção A - Recomendada / All-in-One)* | **Argon NEO 5 M.2 NVMe** | **A melhor escolha:** case em alumínio, cooler PWM interno e base PCIe NVMe integrada. **Elimina a necessidade de comprar cooler ou adaptador separados!** |
+| **Cooler Avulso**<br>*(Apenas para Opção B - Modular)* | **Active Cooler Oficial Raspberry Pi** | Dissipador com ventoinha PWM inteligente (necessário apenas se usar gabinete aberto ou placa HAT separada). |
+| **Adaptador PCIe Avulso**<br>*(Apenas para Opção B - Modular)* | **Geekworm X1001** ou **Pimoroni NVMe Base** | Placa adaptadora M.2 PCIe (necessária apenas se **não** usar o gabinete Argon NEO 5). |
 | **Armazenamento SO** | **SSD M.2 NVMe (256GB a 1TB)** | Vida útil industrial (cartões SD queimam com escrita de banco de dados). |
-| **Adaptador PCIe** | **Geekworm X1001** ou **Pimoroni NVMe Base** | Placa adaptadora que conecta o SSD M.2 diretamente ao barramento PCIe do Pi 5. |
-| **Gabinete** | **Argon NEO 5 M.2 NVMe** ou **Argon ONE V3** | Gabinete de alumínio com dissipação passiva integrada e slot para o SSD. |
-| **Armazenamento Massa** | **HD Externo 2.5" USB 3.0 (2TB a 4TB)** | Para acervo de fotos, vídeos, filmes e documentos (ex: Toshiba Canvio / Seagate). |
+| **Armazenamento Massa** | **HD Externo 2.5\" USB 3.0 (2TB a 4TB)** | Para acervo de fotos, vídeos, filmes e documentos (ex: Toshiba Canvio / Seagate). |
 | **Proteção Elétrica** | **Filtro de Linha DPS (iClamper Energia 5)** | Protege a fonte e o filesystem contra picos de tensão e oscilações da rede. |
 | **Cartão MicroSD** | **SanDisk Extreme 64GB/128GB** | Para gravação inicial do SO pelo Imager e recuperação do sistema. |
 
