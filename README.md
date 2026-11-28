@@ -89,22 +89,41 @@ O assistente precisa de uma chave de API para processar áudios, textos e ferram
 
 ## 🛒 1. Lista de Materiais & Hardware Recomendado
 
-Para montar um servidor silencioso, de baixíssimo consumo elétrico (~5W a 12W) e com durabilidade de anos, **evite cartões microSD para o sistema operacional**. O uso de SSD NVMe é o segredo da estabilidade:
+Para montar um servidor silencioso, de baixíssimo consumo elétrico (~5W a 12W) e com durabilidade de anos, **evite cartões microSD para o sistema operacional**. O uso de SSD NVMe é o segredo da estabilidade.
 
-> 💡 **Dica de Ouro da Montagem (All-in-One vs. Modular):**  
-> Se você optar pelo gabinete **Argon NEO 5 M.2 NVMe** (ou Argon ONE V3), você **NÃO precisa comprar o Cooler nem o Adaptador PCIe**! O próprio case da Argon já é um bloco de alumínio com dissipação passiva, ventoinha PWM embutida e placa controladora NVMe PCIe integrada na base. Isso elimina dois itens avulsos e deixa a montagem blindada.
+Abaixo dividimos a lista em **duas opções de montagem**: a **Opção A (Recomendada / All-in-One)**, que é a mais limpa e econômica no conjunto, e a **Opção B (Modular)**, caso você prefira montar peça por peça com cooler e placa adaptadora avulsos.
+
+---
+
+### 🌟 Opção A: O Setup Recomendado (All-in-One — Kit Argon NEO 5)
+> **Vantagem:** O gabinete **Argon NEO 5 M.2 NVMe** já integra o case de alumínio maciço, a ventoinha PWM inteligente e a placa controladora NVMe PCIe na base. **Elimina a compra do cooler e do adaptador separados!**
 
 | Componente | Especificação Recomendada | Por que é importante? |
 |---|---|---|
 | **Placa-Mãe** | **Raspberry Pi 5 (4GB ou 8GB)** | Desempenho 3x superior ao Pi 4 e barramento PCIe nativo para NVMe. |
+| **Gabinete + Cooler + PCIe** | **Argon NEO 5 M.2 NVMe** | **Tudo em um:** Gabinete de alumínio, ventoinha PWM interna e base M.2 NVMe PCIe integrada. *(Substitui cooler e adaptador avulsos)*. |
 | **Alimentação** | **Fonte Oficial Raspberry Pi 27W USB-C PD** | **Crítica:** o Pi 5 precisa de 5A para alimentar as portas USB e o NVMe sem sofrer *undervoltage*. |
-| **Gabinete & Refrigeração**<br>*(Opção A - Recomendada / All-in-One)* | **Argon NEO 5 M.2 NVMe** | **A melhor escolha:** case em alumínio, cooler PWM interno e base PCIe NVMe integrada. **Elimina a necessidade de comprar cooler ou adaptador separados!** |
-| **Cooler Avulso**<br>*(Apenas para Opção B - Modular)* | **Active Cooler Oficial Raspberry Pi** | Dissipador com ventoinha PWM inteligente (necessário apenas se usar gabinete aberto ou placa HAT separada). |
-| **Adaptador PCIe Avulso**<br>*(Apenas para Opção B - Modular)* | **Geekworm X1001** ou **Pimoroni NVMe Base** | Placa adaptadora M.2 PCIe (necessária apenas se **não** usar o gabinete Argon NEO 5). |
-| **Armazenamento SO** | **SSD M.2 NVMe (256GB a 1TB)** | Vida útil industrial (cartões SD queimam com escrita de banco de dados). |
+| **Armazenamento SO** | **SSD M.2 NVMe (256GB a 1TB)** | Vida útil industrial (cartões SD queimam com escrita contínua de banco de dados). |
 | **Armazenamento Massa** | **HD Externo 2.5\" USB 3.0 (2TB a 4TB)** | Para acervo de fotos, vídeos, filmes e documentos (ex: Toshiba Canvio / Seagate). |
 | **Proteção Elétrica** | **Filtro de Linha DPS (iClamper Energia 5)** | Protege a fonte e o filesystem contra picos de tensão e oscilações da rede. |
-| **Cartão MicroSD** | **SanDisk Extreme 64GB/128GB** | Para gravação inicial do SO pelo Imager e recuperação do sistema. |
+| **Cartão MicroSD** | **SanDisk Extreme 64GB/128GB** | Para gravação inicial do SO pelo Imager e recuperação de emergência. |
+
+---
+
+### 🔧 Opção B: O Setup Modular (Peça por Peça)
+> **Para quem:** Útil se você já tem um case aberto, comprou o Active Cooler oficial avulso ou prefere usar uma placa adaptadora HAT externa.
+
+| Componente | Especificação Recomendada | Por que é importante? |
+|---|---|---|
+| **Placa-Mãe** | **Raspberry Pi 5 (4GB ou 8GB)** | Desempenho 3x superior ao Pi 4 e barramento PCIe nativo para NVMe. |
+| **Cooler Avulso** | **Active Cooler Oficial Raspberry Pi** | Dissipador de alumínio com ventoinha PWM inteligente (mantém em ~50°C). |
+| **Adaptador PCIe Avulso** | **Geekworm X1001** ou **Pimoroni NVMe Base** | Placa adaptadora M.2 que se conecta ao barramento PCIe via cabo flat. |
+| **Gabinete Compatível** | **Gabinete acrílico aberto ou compatível com HAT** | Case com espaço vertical suficiente para acomodar a placa HAT e o cooler. |
+| **Alimentação** | **Fonte Oficial Raspberry Pi 27W USB-C PD** | **Crítica:** 5A necessários para suprir USBs e NVMe com estabilidade. |
+| **Armazenamento SO** | **SSD M.2 NVMe (256GB a 1TB)** | Vida útil industrial e alta velocidade de I/O. |
+| **Armazenamento Massa** | **HD Externo 2.5\" USB 3.0 (2TB a 4TB)** | Para o volume de arquivos do Nextcloud e backups locais. |
+| **Proteção Elétrica** | **Filtro de Linha DPS (iClamper Energia 5)** | Proteção contra surtos elétricos na rede. |
+| **Cartão MicroSD** | **SanDisk Extreme 64GB/128GB** | Para gravação inicial e recuperação do sistema. |
 
 > 🔗 **Onde Comprar Cada Componente:** Veja links diretos testados (The Pi Hut, MakerHero, AliExpress, Amazon, Mercado Livre) no [**Guia Completo de Hardware Soberano (docs/hardware-soberano.md)**](docs/hardware-soberano.md).
 
