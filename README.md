@@ -183,11 +183,35 @@ curl -fsSL https://raw.githubusercontent.com/pdandradeb/servidor-soberano/main/s
 
 ### 📦 O que o script instala e configura automaticamente:
 * **Ferramentas CLI essenciais:** `git`, `curl`, `wget`, `htop`, `tmux`, `ufw`, `rsync`, `jq`, `poppler-utils`, `build-essential`;
-* **Swapfile de 16 GB no NVMe:** Buffer de proteção contra travamentos de falta de memória (OOM) mesmo sob cargas pesadas de Docker e indexação;
+* **Swapfile de 16 GB no NVMe:** Buffer de proteção contra travamentos de falta de memória (OOM) mesmo sob cargas pesadas de Docker e indexação (criado somente quando o sistema roda no NVMe, para não desgastar o microSD);
+* **Modo headless:** Desativa a área de trabalho a partir do próximo boot, para liberar memória para os serviços ([como reativar](#area-de-trabalho));
 * **Tailscale (VPN Mesh):** Acesso remoto seguro de qualquer lugar sem abrir portas no roteador;
 * **Docker & Docker Compose:** Motor de contêineres oficial;
 * **Node.js 24 LTS & npm:** Runtime moderno para serviços e assistente;
 * **OpenClaw:** O motor do seu agente de IA pessoal.
+
+<a id="area-de-trabalho"></a>
+### 🖥️ Desativar ou reativar a área de trabalho
+O bootstrap só muda o modo de inicialização: nenhum programa é desinstalado, e SSH e Wi-Fi continuam funcionando normalmente.
+
+* **Reativar:**
+  ```bash
+  sudo systemctl set-default graphical.target && sudo reboot
+  ```
+* **Desativar de novo:**
+  ```bash
+  sudo systemctl set-default multi-user.target && sudo reboot
+  ```
+* **Abrir só desta vez**, sem mudar a configuração (volta a ficar desativada no próximo boot):
+  ```bash
+  sudo systemctl start graphical.target
+  ```
+* **Rodar o bootstrap sem mexer na área de trabalho:**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/pdandradeb/servidor-soberano/main/scripts/bootstrap.sh | MANTER_DESKTOP=1 bash
+  ```
+
+> Esses comandos valem para o Raspberry Pi OS com desktop. Na versão **Lite**, não há área de trabalho para reativar.
 
 ---
 
@@ -376,6 +400,7 @@ Servidor soberano não pode ter ponto único de falha:
 
 Todos os scripts operacionais estão na pasta [`scripts/`](scripts/):
 * [`bootstrap.sh`](scripts/bootstrap.sh) — Instalador master all-in-one de todos os softwares;
+* [`migrate-sd-to-nvme.sh`](scripts/migrate-sd-to-nvme.sh) — Copia o sistema do microSD para um NVMe vazio (**apaga o NVMe**, pede confirmação);
 * [`setup-system-tuning.sh`](scripts/setup-system-tuning.sh) — Ajuste de swap no NVMe e modo headless;
 * [`setup-openclaw.sh`](scripts/setup-openclaw.sh) — Provisionamento automatizado do assistente;
 * [`backup-remote.sh`](scripts/backup-remote.sh) — Backup completo do Pi para máquina remota;
